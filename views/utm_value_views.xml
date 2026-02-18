@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_f29_utm_value_tree" model="ir.ui.view">
+        <field name="name">f29.utm.value.tree</field>
+        <field name="model">f29.utm.value</field>
+        <field name="arch" type="xml">
+            <list string="Valores UTM" editable="bottom">
+                <field name="date"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_f29_utm_value_form" model="ir.ui.view">
+        <field name="name">f29.utm.value.form</field>
+        <field name="model">f29.utm.value</field>
+        <field name="arch" type="xml">
+            <form string="Valor UTM">
+                <sheet>
+                    <group>
+                        <field name="date"/>
+                        <field name="amount"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_f29_utm_value" model="ir.actions.act_window">
+        <field name="name">Valores UTM</field>
+        <field name="res_model">f29.utm.value</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_f29_utm_value"
+              name="Valores UTM"
+              parent="menu_bentamar_cl_reports"
+              action="action_f29_utm_value"
+              sequence="20"/>
+</odoo>

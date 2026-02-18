@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cl_balance_board_user,cl.balance.board user,model_cl_balance_board,base.group_user,1,1,1,1
+access_cl_f29_report_user,cl.f29.report user,model_cl_f29_report,base.group_user,1,1,1,1
+access_f29_utm_value_user,f29.utm.value user,model_f29_utm_value,base.group_user,1,1,1,1
+access_f29_config_user,f29.config user,model_f29_config,base.group_user,1,1,1,1

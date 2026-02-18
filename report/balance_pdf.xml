@@ -1,0 +1,150 @@
+<odoo>
+  <!-- Plantilla reutilizable para una sección del Estado de Resultados -->
+  <!-- Esta plantilla debe estar definida a nivel superior, no anidada dentro de report_cl_balance_board -->
+  <template id="render_income_statement_section">
+    <t t-if="section_data and section_data['accounts']">
+      <tr><td colspan="2"><strong><t t-esc="section_title"/></strong></td></tr>
+      <t t-foreach="section_data['accounts']" t-as="acc">
+        <tr>
+          <td style="padding-left: 20px;"><t t-esc="acc['name']"/> (<t t-esc="acc['code']"/>)</td>
+          <td class="text-right"><span t-esc="acc['balance']" t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}"/></td>
+        </tr>
+      </t>
+      <tr>
+        <td><strong>Total <t t-esc="section_title"/></strong></td>
+        <td class="text-right"><strong><span t-esc="section_data['total']" t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}"/></strong></td>
+      </tr>
+    </t>
+  </template>
+
+  <template id="report_cl_balance_board">
+    <t t-call="web.html_container">
+      <t t-call="web.external_layout">
+        <div class="article">
+          <t t-set="board" t-value="docs"/>
+          <t t-if="board.view_mode == 'balance8'">
+            <h2>Balanza fiscal chilena (8 columnas)</h2>
+            <t t-set="lines_and_totals" t-value="board._lines_balance8()"/>
+            <t t-set="lines" t-value="lines_and_totals[0]"/>
+            <t t-set="totals" t-value="lines_and_totals[1]"/>
+            <table class="table table-sm table-striped" style="font-size:11px;">
+              <thead><tr>
+                <th rowspan="2">Código</th><th rowspan="2">Cuenta</th>
+                <th colspan="2" class="text-center">Sumas</th>
+                <th colspan="2" class="text-center">Saldos</th>
+                <th colspan="2" class="text-center">Inventario</th>
+                <th colspan="2" class="text-center">Resultados</th>
+              </tr><tr>
+                <th class="text-right">Debe</th><th class="text-right">Haber</th>
+                <th class="text-right">Deudor</th><th class="text-right">Acreedor</th>
+                <th class="text-right">Activo</th><th class="text-right">Pasivo</th>
+                <th class="text-right">Pérdida</th><th class="text-right">Ganancia</th>
+              </tr></thead>
+              <tbody>
+                <t t-foreach="lines" t-as="l">
+                  <tr t-att-style="'font-weight:bold;' if l.get('is_total') else None">
+                    <td><t t-esc="l['code']"/></td>
+                    <td><t t-esc="l['name']"/></td>
+                    <td class="text-right"><span t-esc="l['debe']"    t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['haber']"   t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['s_deudor']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['s_acreedor']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['activo']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['pasivo']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['perdida']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    <td class="text-right"><span t-esc="l['ganancia']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  </tr>
+                </t>
+              </tbody>
+              <tfoot>
+                <tr style="font-weight: bold;">
+                  <td colspan="2">Totales</td>
+                  <td class="text-right"><span t-esc="totals['debe']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['haber']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['s_deudor']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['s_acreedor']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['activo']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['pasivo']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['perdida']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                  <td class="text-right"><span t-esc="totals['ganancia']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                </tr>
+              </tfoot>
+            </table>
+          </t>
+          <t t-if="board.view_mode == 'balance_general'">
+            <h2>Balance general</h2>
+            <t t-set="buckets" t-value="board._lines_balance_general()"/>
+            <table class="table table-sm table-striped" style="font-size:11px;">
+              <thead><tr>
+                <th>Código</th><th>Cuenta</th><th class="text-right">Saldo Inicial</th>
+                <th class="text-right">Debe</th><th class="text-right">Haber</th><th class="text-right">Saldo Final</th>
+              </tr></thead>
+              <tbody>
+                <t t-set="sections" t-value="[('asset','Activos'),('liability','Pasivos'),('equity','Patrimonio')]"/>
+                <t t-foreach="sections" t-as="s">
+                  <tr><td colspan="6"><strong><t t-esc="s[1]"/></strong></td></tr>
+                  <t t-set="subtotal_si" t-value="0.0"/><t t-set="subtotal_deb" t-value="0.0"/><t t-set="subtotal_cre" t-value="0.0"/><t t-set="subtotal_sf" t-value="0.0"/>
+                  <t t-foreach="buckets.get(s[0], [])" t-as="row">
+                    <tr>
+                      <td><t t-esc="row[0].code"/></td>
+                      <td><t t-esc="row[0].name"/></td>
+                      <td class="text-right"><span t-esc="row[1]" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                      <td class="text-right"><span t-esc="row[2]" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                      <td class="text-right"><span t-esc="row[3]" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                      <td class="text-right"><span t-esc="row[4]" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></td>
+                    </tr>
+                    <t t-set="subtotal_si" t-value="subtotal_si + row[1]"/>
+                    <t t-set="subtotal_deb" t-value="subtotal_deb + row[2]"/>
+                    <t t-set="subtotal_cre" t-value="subtotal_cre + row[3]"/>
+                    <t t-set="subtotal_sf" t-value="subtotal_sf + row[4]"/>
+                  </t>
+                  <tr><td></td><td><i>Subtotal <t t-esc="s[1]"/></i></td>
+                      <td class="text-right"><i><span t-esc="subtotal_si" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></i></td>
+                      <td class="text-right"><i><span t-esc="subtotal_deb" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></i></td>
+                      <td class="text-right"><i><span t-esc="subtotal_cre" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></i></td>
+                      <td class="text-right"><i><span t-esc="subtotal_sf" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></i></td></tr>
+                </t>
+              </tbody>
+            </table>
+          </t>
+
+          <t t-if="board.view_mode == 'income_statement'">
+            <h2>Estado de Resultados</h2>
+            <t t-set="data" t-value="board._lines_income_statement()"/>
+            <t t-set="structure" t-value="data[0]"/>
+            <t t-set="totals" t-value="data[1]"/>
+            <table class="table table-sm" style="font-size:12px; max-width: 800px;">
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['income']"/><t t-set="section_title" t-value="'Ingresos'"/></t>
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['cost_of_revenue']"/><t t-set="section_title" t-value="'Menos: Costo de Ingresos'"/></t>
+              <tr style='border-top: 1px solid black;'>
+                <td class='pt-3'><h4>Ganancia Bruta</h4></td>
+                <td class='text-right pt-3'><h4><span t-esc="totals['gross_profit']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></h4></td>
+              </tr>
+
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['expense']"/><t t-set="section_title" t-value="'Menos: Gastos de Administración y Ventas'"/></t>
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['depreciation']"/><t t-set="section_title" t-value="'Menos: Depreciación'"/></t>
+              <tr style='border-top: 1px solid black;'>
+                <td class='pt-3'><h4>Ingreso de Operación</h4></td>
+                <td class='text-right pt-3'><h4><span t-esc="totals['op_income']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></h4></td>
+              </tr>
+
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['other_income']"/><t t-set="section_title" t-value="'Más: Otros Ingresos'"/></t>
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['other_expense']"/><t t-set="section_title" t-value="'Menos: Otros Gastos (no operacionales)'"/></t>
+              <tr style='border-top: 1px solid black;'>
+                <td class='pt-3'><h4>Resultado antes de Impuesto</h4></td>
+                <td class='text-right pt-3'><h4><span t-esc="totals['pre_tax_income']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></h4></td>
+              </tr>
+
+              <t t-call="bentamar_cl_reports.render_income_statement_section"><t t-set="section_data" t-value="structure['income_tax']"/><t t-set="section_title" t-value="'Menos: Impuesto a la Renta'"/></t>
+
+              <tr style='border-top: 2px solid black; border-bottom: 2px solid black;'>
+                <td class='py-3'><h3>Ganancia Neta (Resultado del Ejercicio)</h3></td>
+                <td class='text-right py-3'><h3><span t-esc="totals['net_income']" t-options="{'widget':'monetary','display_currency': env.company.currency_id}"/></h3></td>
+              </tr>
+            </table>
+          </t>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

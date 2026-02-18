@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_f29_config_form" model="ir.ui.view">
+        <field name="name">f29.config.form</field>
+        <field name="model">f29.config</field>
+        <field name="arch" type="xml">
+            <form string="Parámetros F29">
+                <sheet>
+                    <group>
+                        <group string="General">
+                            <field name="company_id" readonly="1"/>
+                            <field name="journal_id"/>
+                        </group>
+                        <group string="Clasificación">
+                            <field name="fixed_asset_account_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="tax_fixed_asset_ids" widget="many2many_tags"/>
+                            <field name="tax_general_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Cuentas de IVA">
+                            <field name="vat_payable_account_id"/>
+                            <field name="vat_receivable_account_id"/>
+                            <field name="postponed_vat_account_id"/>
+                            <field name="cm_profit_account_id"/>
+                        </group>
+                        <group string="Cuentas de PPM">
+                            <field name="ppm_asset_account_id"/>
+                            <field name="ppm_payable_account_id"/>
+                        </group>
+                    </group>
+                    <group string="Retenciones">
+                        <group>
+                            <field name="retention_honorarios_account_id"/>
+                            <field name="retention_unique_tax_account_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_f29_config_tree" model="ir.ui.view">
+        <field name="name">f29.config.tree</field>
+        <field name="model">f29.config</field>
+        <field name="arch" type="xml">
+            <list string="Parámetros F29">
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_f29_config" model="ir.actions.act_window">
+        <field name="name">Parámetros F29</field>
+        <field name="res_model">f29.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea la configuración de parámetros F29 para tu compañía.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_f29_config"
+              name="Parámetros F29"
+              parent="menu_bentamar_cl_reports"
+              action="action_f29_config"
+              sequence="30"/>
+</odoo>

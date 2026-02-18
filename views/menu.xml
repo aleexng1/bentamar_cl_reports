@@ -1,0 +1,7 @@
+<odoo>
+  <!-- Raíz de Contabilidad CL bajo el menú de Finanzas -->
+  <menuitem id="menu_bentamar_cl_root" name="Contabilidad CL" parent="account.menu_finance" sequence="90"/>
+
+  <!-- Submenús -->
+  <menuitem id="menu_bentamar_cl_reports" name="Reportes CL" parent="menu_bentamar_cl_root" sequence="1"/>
+</odoo>

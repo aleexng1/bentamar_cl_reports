@@ -1,0 +1,79 @@
+<odoo>
+  <record id="view_cl_f29_report_list" model="ir.ui.view">
+      <field name="name">cl.f29.report.list</field>
+      <field name="model">cl.f29.report</field>
+      <field name="arch" type="xml">
+          <list string="Historial F29">
+              <field name="name"/>
+              <field name="company_id"/>
+              <field name="state"/>
+          </list>
+      </field>
+  </record>
+
+  <record id="view_cl_f29_report_form" model="ir.ui.view">
+    <field name="name">cl.f29.report.form</field>
+    <field name="model">cl.f29.report</field>
+    <field name="arch" type="xml">
+      <form string="Informe Fiscal F29">
+        <header>
+          <button string="Cerrar Mes y Generar Asiento" name="action_close_month" type="object" class="btn-primary" invisible="state != 'draft'" confirm="¿Estás seguro de que quieres cerrar este período? Se generará un asiento contable y no podrás modificarlo."/>
+          <button string="Refrescar" type="object" name="action_refresh" invisible="state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+              <button type="object" name="action_view_closing_move" class="oe_stat_button" icon="fa-pencil-square-o" invisible="closing_move_id == False">
+                  <field name="closing_move_id" readonly="1" class="oe_inline"/>
+              </button>
+          </div>
+          <h1><field name="name" readonly="1"/></h1>
+          <group>
+            <group>
+              <field name="company_id" readonly="state == 'done'"/>
+              <field name="year" readonly="state == 'done'"/>
+              <field name="month" readonly="state == 'done'"/>
+              <field name="ppm_rate" readonly="state == 'done'"/>
+              <separator string="Filtros Extra"/>
+              <field name="target_move" widget="radio" options="{'horizontal': true}" readonly="state == 'done'"/>
+              <field name="filter_partner_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Filtrar por contactos..." readonly="state == 'done'"/>
+              <field name="exclude_partners" invisible="not filter_partner_ids" readonly="state == 'done'"/>
+            </group>
+            <group string="Ajustes y Beneficios">
+                <field name="previous_report_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                <label for="utm_previous" string="UTM (Ant. / Act.)"/>
+                <div class="o_row">
+                    <field name="utm_previous" readonly="state == 'done'" nolabel="1"/> / 
+                    <field name="utm_current" readonly="state == 'done'" nolabel="1"/>
+                </div>
+                <field name="correction_factor" readonly="1"/>
+                <field name="code_504" readonly="state == 'done'"/>
+                <field name="code_77" readonly="1"/>
+                <separator string="Beneficio Postergación IVA"/>
+                <field name="postpone_vat" readonly="state == 'done'"/>
+                <field name="code_755" readonly="1" invisible="not postpone_vat"/>
+                <field name="currency_id" invisible="1"/>
+            </group>
+          </group>
+          <div class="alert alert-info" role="alert" invisible="state != 'done'">
+            Este período está cerrado. Los valores mostrados son históricos y no pueden ser modificados.
+          </div>
+          <field name="html_table" nolabel="1" readonly="1"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_open_cl_f29_report" model="ir.actions.act_window">
+    <field name="name">Informe Fiscal F29</field>
+    <field name="res_model">cl.f29.report</field>
+    <field name="view_mode">list,form</field>
+    <field name="target">current</field>
+  </record>
+
+  <menuitem id="menu_bentamar_cl_f29_report"
+            name="Informe Fiscal F29"
+            parent="menu_bentamar_cl_reports"
+            action="action_open_cl_f29_report"
+            sequence="10"/>
+</odoo>

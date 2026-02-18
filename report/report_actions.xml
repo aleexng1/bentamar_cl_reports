@@ -1,0 +1,23 @@
+<odoo>
+  <!-- Acción para Balances (General y 8 Columnas) - Formato Horizontal -->
+  <record id="action_report_cl_balance_board_pdf" model="ir.actions.report">
+    <field name="name">Balance (CL) - Landscape</field>
+    <field name="model">cl.balance.board</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">bentamar_cl_reports.report_cl_balance_board</field>
+    <field name="report_file">bentamar_cl_reports.report_cl_balance_board</field>
+    <field name="paperformat_id" ref="bentamar_cl_reports.paperformat_cl_a4_narrow"/>
+    <field name="binding_model_id" eval="False"/>
+  </record>
+
+  <!-- Acción para Estado de Resultados - Formato Vertical -->
+  <record id="action_report_cl_income_statement_pdf" model="ir.actions.report">
+    <field name="name">Estado de Resultados (CL) - Portrait</field>
+    <field name="model">cl.balance.board</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">bentamar_cl_reports.report_cl_balance_board</field>
+    <field name="report_file">bentamar_cl_reports.report_cl_balance_board</field>
+    <field name="paperformat_id" ref="bentamar_cl_reports.paperformat_cl_a4_portrait"/>
+    <field name="binding_model_id" eval="False"/>
+  </record>
+</odoo>

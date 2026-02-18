@@ -1,0 +1,43 @@
+<odoo>
+  <record id="res_config_settings_view_form_f29" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.inherit.f29</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[hasclass('o_settings_container')]" position="inside">
+        <div class="row mt16">
+          <div class="col-12 col-lg-6 o_setting_box">
+            <div class="o_setting_left_pane">
+              <div class="o_label">
+                <span class="o_form_label">Centralización Formulario 29</span>
+              </div>
+              <div class="text-muted">
+                Configura diario y cuentas para generar asientos de Devengo y Pago del F29.
+              </div>
+            </div>
+            <div class="o_setting_right_pane">
+              <group col="2">
+                <field name="f29_journal_id" options="{'no_create_edit': True}" domain="[('type','=','general')]"/>
+                <field name="f29_acc_iva_pagar_id"  domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_iva_favor_id"  domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_iva_postergado_id" domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_cm_profit_id" domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_ppm_asset_id" domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_ppm_pagar_id"  domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_ret_pagar_id"  domain="[('deprecated','=',False)]"/>
+                <field name="f29_acc_iut_pagar_id"  domain="[('deprecated','=',False)]"/>
+                <field name="f29_fixed_asset_account_ids" widget="many2many_tags" domain="[('deprecated','=',False)]"/>
+                <field name="f29_tax_fixed_asset_ids" widget="many2many_tags"/>
+                <field name="f29_tax_general_ids" widget="many2many_tags"/>
+                <field name="f29_bank_account_id" domain="[('deprecated','=',False), ('account_type', '=', 'asset_cash')]"/>
+              </group>
+              <group>
+                <field name="f29_auto_post_payment"/>
+              </group>
+            </div>
+          </div>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

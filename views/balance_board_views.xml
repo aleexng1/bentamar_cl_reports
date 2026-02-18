@@ -1,0 +1,49 @@
+<odoo>
+  <record id="view_cl_balance_board_form" model="ir.ui.view">
+    <field name="name">cl.balance.board.form</field>
+    <field name="model">cl.balance.board</field>
+    <field name="arch" type="xml">
+      <form string="Balance (CL)" create="false" edit="true">
+        <header>
+          <button name="action_print_pdf" type="object" class="btn-primary" string="PDF"/>
+          <button name="action_export_xlsx" type="object" string="XLSX"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="filters">
+            <group>
+              <group>
+                <field name="company_id"/>
+                <field name="date_mode"/>
+                <field name="date_from" invisible="date_mode == 'to_date'"/>
+                <field name="date_to"/>
+              </group>
+              <group>
+                <field name="target_move"/>
+                <field name="journal_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="account_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="filter_partner_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Filtrar por contactos..."/>
+                <field name="exclude_partners" invisible="not filter_partner_ids"/>
+                <field name="view_mode"/>
+              </group>
+            </group>
+          </div>
+          <field name="html_table" nolabel="1"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_cl_balance_board" model="ir.actions.act_window">
+    <field name="name">Balance (CL)</field>
+    <field name="res_model">cl.balance.board</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+    <field name="context">{}</field>
+  </record>
+
+  <menuitem id="menu_bentamar_cl_balance_board"
+            name="Balance General"
+            parent="bentamar_cl_reports.menu_bentamar_cl_reports"
+            action="action_cl_balance_board"
+            sequence="1"/>
+</odoo>
